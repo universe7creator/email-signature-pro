@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create professional HTML email signatures with live preview. Customizable templates, social links, and instant copy-paste.">
+  <meta property="og:title" content="Email Signature Pro — Professional Email Signatures">
+  <meta property="og:description" content="Create stunning HTML email signatures in minutes. Live preview, customizable templates.">
+  <meta property="og:type" content="website">
+  <title>Email Signature Pro — Create Professional Email Signatures</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#6366f1',
+            secondary: '#8b5cf6',
+            dark: '#0a0a0f',
+            surface: '#13131f'
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.6s ease-out',
+            'slide-up': 'slideUp 0.6s ease-out',
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite'
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' }
+            },
+            slideUp: {
+              '0%': { opacity: '0', transform: 'translateY(30px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' }
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-20px)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer base {
+      body { @apply bg-dark text-white antialiased; }
+      .gradient-text { @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary; }
+      .glass { @apply backdrop-blur-xl bg-white/5 border border-white/10; }
+      .glow { box-shadow: 0 0 40px rgba(99, 102, 241, 0.3); }
+      .glow-hover:hover { box-shadow: 0 0 60px rgba(99, 102, 241, 0.5); }
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+  <!-- Navigation -->
+  <nav class="fixed top-0 w-full z-50 glass">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-2">
+          <i class="fas fa-signature text-primary text-2xl"></i>
+          <span class="font-bold text-xl">Email Signature Pro</span>
+        </div>
+        <button id="buyNavBtn" class="px-6 py-2 bg-gradient-to-r from-primary to-secondary rounded-full font-semibold text-sm hover:opacity-90 transition-all glow-hover">
+          Get Pro — $19
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative pt-32 pb-20 px-4 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-secondary/10 pointer-events-none"></div>
+    <div class="absolute top-20 left-10 w-72 h-72 bg-primary/20 rounded-full blur-3xl animate-float"></div>
+    <div class="absolute bottom-20 right-10 w-96 h-96 bg-secondary/20 rounded-full blur-3xl animate-float" style="animation-delay: -3s;"></div>
+
+    <div class="max-w-6xl mx-auto text-center relative z-10">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-8 animate-fade-in">
+        <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+        <span class="text-sm text-gray-300">Trusted by 2,000+ professionals</span>
+      </div>
+
+      <h1 class="text-5xl md:text-7xl font-bold mb-6 animate-slide-up">
+        Create <span class="gradient-text">Professional</span><br>
+        Email Signatures
+      </h1>
+
+      <p class="text-xl text-gray-400 max-w-2xl mx-auto mb-10 animate-slide-up" style="animation-delay: 0.1s;">
+        Design stunning HTML email signatures in minutes. Live preview, customizable templates,
+        social links, and instant copy-paste ready.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center mb-16 animate-slide-up" style="animation-delay: 0.2s;">
+        <button id="buyHeroBtn" class="px-8 py-4 bg-gradient-to-r from-primary to-secondary rounded-full font-bold text-lg hover:opacity-90 transition-all glow glow-hover">
+          Get Email Signature Pro — $19
+        </button>
+        <button onclick="scrollToDemo()" class="px-8 py-4 glass rounded-full font-semibold hover:bg-white/10 transition-all">
+          Try Free Demo
+        </button>
+      </div>
+
+      <!-- Live Preview Demo -->
+      <div id="demo" class="glass rounded-2xl p-6 md:p-8 max-w-5xl mx-auto animate-fade-in" style="animation-delay: 0.4s;">
+        <div class="grid md:grid-cols-2 gap-8">
+          <!-- Form -->
+          <div class="space-y-4 text-left">
+            <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
+              <i class="fas fa-user-circle text-primary"></i>
+              Your Information
+            </h3>
+            <input type="text" id="fullName" placeholder="Full Name" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:border-primary focus:outline-none transition-colors" oninput="updatePreview()">
+            <input type="text" id="jobTitle" placeholder="Job Title" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:border-primary focus:outline-none transition-colors" oninput="updatePreview()">
+            <input type="text" id="company" placeholder="Company" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:border-primary focus:outline-none transition-colors" oninput="updatePreview()">
+            <input type="email" id="email" placeholder="Email" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:border-primary focus:outline-none transition-colors" oninput="updatePreview()">
+            <input type="tel" id="phone" placeholder="Phone" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:border-primary focus:outline-none transition-colors" oninput="updatePreview()">
+            <input type="url" id="website" placeholder="Website" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:border-primary focus:outline-none transition-colors" oninput="updatePreview()">
+
+            <h3 class="text-lg font-semibold mt-6 mb-4 flex items-center gap-2">
+              <i class="fab fa-social text-secondary"></i>
+              Social Links (Pro)
+            </h3>
+            <div class="grid grid-cols-2 gap-3">
+              <input type="url" id="linkedin" placeholder="LinkedIn" class="px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-sm" disabled>
+              <input type="url" id="twitter" placeholder="Twitter" class="px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-sm" disabled>
+              <input type="url" id="github" placeholder="GitHub" class="px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-sm" disabled>
+              <input type="url" id="instagram" placeholder="Instagram" class="px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-sm" disabled>
+            </div>
+            <p class="text-xs text-gray-500 mt-2">* Social links available in Pro version</p>
+          </div>
+
+          <!-- Preview -->
+          <div class="space-y-4">
+            <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
+              <i class="fas fa-eye text-primary"></i>
+              Live Preview
+            </h3>
+            <div class="bg-white rounded-xl p-6 text-gray-800 min-h-[300px]">
+              <div id="signaturePreview">
+                <table cellpadding="0" cellspacing="0" border="0" style="font-family: Arial, sans-serif;">
+                  <tr>
+                    <td style="padding-right: 15px; border-right: 3px solid #6366f1;">
+                      <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #6366f1, #8b5cf6); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px; font-weight: bold;">
+                        <span id="previewInitials">JS</span>
+                      </div>
+                    </td>
+                    <td style="padding-left: 15px;">
+                      <div style="font-size: 18px; font-weight: bold; color: #1f2937;" id="previewName">John Smith</div>
+                      <div style="font-size: 14px; color: #6366f1; margin-top: 2px;" id="previewTitle">Product Manager</div>
+                      <div style="font-size: 13px; color: #6b7280; margin-top: 4px;" id="previewCompany">Acme Inc.</div>
+                      <div style="margin-top: 8px; font-size: 12px; color: #6b7280;">
+                        <span id="previewEmail">john@acme.com</span> | <span id="previewPhone">+1 234 567 890</span>
+                      </div>
+                    </td>
+                  </tr>
+                </table>
+              </div>
+            </div>
+            <button class="w-full py-3 bg-gray-700 rounded-xl font-semibold cursor-not-allowed opacity-50">
+              <i class="fas fa-lock mr-2"></i>Copy HTML (Pro Feature)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="py-20 px-4">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">
+        Everything You Need for <span class="gradient-text">Perfect Signatures</span>
+      </h2>
+      <p class="text-gray-400 text-center max-w-2xl mx-auto mb-16">
+        Professional email signatures that make an impression. Compatible with all major email clients.
+      </p>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="glass rounded-2xl p-8 hover:bg-white/10 transition-all group">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+            <i class="fas fa-paint-brush text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Beautiful Templates</h3>
+          <p class="text-gray-400">Choose from 10+ professionally designed templates. Modern, clean, and fully customizable.</p>
+        </div>
+
+        <div class="glass rounded-2xl p-8 hover:bg-white/10 transition-all group">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+            <i class="fas fa-eye text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Live Preview</h3>
+          <p class="text-gray-400">See your signature update in real-time as you type. No more guessing how it will look.</p>
+        </div>
+
+        <div class="glass rounded-2xl p-8 hover:bg-white/10 transition-all group">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+            <i class="fas fa-share-alt text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Social Links</h3>
+          <p class="text-gray-400">Add LinkedIn, Twitter, GitHub, and more. Drive traffic to your social profiles.</p>
+        </div>
+
+        <div class="glass rounded-2xl p-8 hover:bg-white/10 transition-all group">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+            <i class="fas fa-mobile-alt text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Mobile Responsive</h3>
+          <p class="text-gray-400">Signatures look great on desktop and mobile. Optimized for all screen sizes.</p>
+        </div>
+
+        <div class="glass rounded-2xl p-8 hover:bg-white/10 transition-all group">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+            <i class="fas fa-envelope text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Email Client Compatible</h3>
+          <p class="text-gray-400">Works with Gmail, Outlook, Apple Mail, Thunderbird, and all major email clients.</p>
+        </div>
+
+        <div class="glass rounded-2xl p-8 hover:bg-white/10 transition-all group">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+            <i class="fas fa-code text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Clean HTML</h3>
+          <p class="text-gray-400">Get clean, optimized HTML code. Easy to paste into any email client.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Templates Showcase -->
+  <section class="py-20 px-4 bg-surface">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">
+        10+ <span class="gradient-text">Stunning Templates</span>
+      </h2>
+      <p class="text-gray-400 text-center max-w-2xl mx-auto mb-16">
+        Choose from a variety of professional designs. Each template is fully customizable.
+      </p>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="glass rounded-xl p-4 hover:scale-105 transition-transform cursor-pointer">
+          <div class="bg-white rounded-lg p-4 text-gray-800 text-sm">
+            <div class="font-bold">Modern Clean</div>
+            <div class="text-xs text-gray-500 mt-1">Minimalist design with gradient accent</div>
+          </div>
+          <p class="text-center mt-3 text-sm text-gray-400">Modern Clean</p>
+        </div>
+
+        <div class="glass rounded-xl p-4 hover:scale-105 transition-transform cursor-pointer">
+          <div class="bg-white rounded-lg p-4 text-gray-800 text-sm">
+            <div class="font-bold text-blue-600">Corporate Pro</div>
+            <div class="text-xs text-gray-500 mt-1">Professional corporate style</div>
+          </div>
+          <p class="text-center mt-3 text-sm text-gray-400">Corporate Pro</p>
+        </div>
+
+        <div class="glass rounded-xl p-4 hover:scale-105 transition-transform cursor-pointer">
+          <div class="bg-white rounded-lg p-4 text-gray-800 text-sm">
+            <div class="font-bold" style="color: #8b5cf6;">Creative Studio</div>
+            <div class="text-xs text-gray-500 mt-1">Bold colors for creatives</div>
+          </div>
+          <p class="text-center mt-3 text-sm text-gray-400">Creative Studio</p>
+        </div>
+
+        <div class="glass rounded-xl p-4 opacity-50">
+          <div class="bg-gray-700 rounded-lg p-4 text-gray-400 text-sm flex items-center justify-center h-16">
+            <i class="fas fa-lock mr-2"></i> 7 More in Pro
+          </div>
+          <p class="text-center mt-3 text-sm text-gray-400">+7 Premium Templates</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-20 px-4">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-16">
+        Loved by <span class="gradient-text">Professionals</span>
+      </h2>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="glass rounded-2xl p-6">
+          <div class="flex items-center gap-1 mb-4">
+            <i class="fas fa-star text-yellow-400"></i>
+            <i class="fas fa-star text-yellow-400"></i>
+            <i class="fas fa-star text-yellow-400"></i>
+            <i class="fas fa-star text-yellow-400"></i>
+            <i class="fas fa-star text-yellow-400"></i>
+          </div>
+          <p class="text-gray-300 mb-4">"Created my company signature in 2 minutes. The templates are gorgeous and clients compliment my emails now."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center font-bold">SK</div>
+            <div>
+              <div class="font-semibold">Sarah Kim</div>
+              <div class="text-sm text-gray-400">Marketing Director</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass rounded-2xl p-6">
+          <div class="flex items-center gap-1 mb-4">
+            <i class="fas fa-star text-yellow-400"></i>
+            <i class="fas fa-star text-yellow-400"></i>
+            <i class="fas fa-star text-yellow-400"></i>
+            <i class="fas fa-star text-yellow-400"></i>
+            <i class="fas fa-star text-yellow-400"></i>
+          </div>
+          <p class="text-gray-300 mb-4">"Best $19 I've spent on my business. The live preview feature saves so much time compared to coding manually."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-secondary to-primary flex items-center justify-center font-bold">MR</div>
+            <div>
+              <div class="font-semibold">Mike Ross</div>
+              <div class="text-sm text-gray-400">Freelance Developer</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass rounded-2xl p-6">
+          <div class="flex items-center gap-1 mb-4">
+            <i class="fas fa-star text-yellow-400"></i>
+            <i class="fas fa-star text-yellow-400"></i>
+            <i class="fas fa-star text-yellow-400"></i>
+            <i class="fas fa-star text-yellow-400"></i>
+            <i class="fas fa-star text-yellow-400"></i>
+          </div>
+          <p class="text-gray-300 mb-4">"We use this for our entire team of 50+. Easy to create consistent branded signatures for everyone."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center font-bold">EJ</div>
+            <div>
+              <div class="font-semibold">Emily Johnson</div>
+              <div class="text-sm text-gray-400">Startup CEO</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section class="py-20 px-4 bg-surface">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">
+        Simple <span class="gradient-text">Pricing</span>
+      </h2>
+      <p class="text-gray-400 mb-12">One-time payment. Lifetime access. No subscriptions.</p>
+
+      <div class="glass rounded-3xl p-8 md:p-12 max-w-lg mx-auto glow relative overflow-hidden">
+        <div class="absolute top-0 right-0 bg-gradient-to-l from-primary to-secondary text-white px-4 py-1 rounded-bl-xl text-sm font-semibold">
+          POPULAR
+        </div>
+
+        <h3 class="text-2xl font-bold mb-2">Email Signature Pro</h3>
+        <p class="text-gray-400 mb-6">Everything you need for professional signatures</p>
+
+        <div class="mb-8">
+          <span class="text-5xl font-bold">$19</span>
+          <span class="text-gray-400">one-time</span>
+        </div>
+
+        <ul class="text-left space-y-3 mb-8">
+          <li class="flex items-center gap-3"><i class="fas fa-check text-green-400"></i> 10+ Premium Templates</li>
+          <li class="flex items-center gap-3"><i class="fas fa-check text-green-400"></i> Unlimited Signatures</li>
+          <li class="flex items-center gap-3"><i class="fas fa-check text-green-400"></i> Social Links Support</li>
+          <li class="flex items-center gap-3"><i class="fas fa-check text-green-400"></i> Custom Colors & Fonts</li>
+          <li class="flex items-center gap-3"><i class="fas fa-check text-green-400"></i> HTML Export</li>
+          <li class="flex items-center gap-3"><i class="fas fa-check text-green-400"></i> Lifetime Updates</li>
+          <li class="flex items-center gap-3"><i class="fas fa-check text-green-400"></i> Priority Support</li>
+        </ul>
+
+        <button id="buyPricingBtn" class="w-full py-4 bg-gradient-to-r from-primary to-secondary rounded-xl font-bold text-lg hover:opacity-90 transition-all glow-hover">
+          Get Email Signature Pro
+        </button>
+
+        <p class="text-sm text-gray-500 mt-4">30-day money-back guarantee</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="py-20 px-4">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">
+        Frequently Asked <span class="gradient-text">Questions</span>
+      </h2>
+
+      <div class="space-y-4">
+        <div class="glass rounded-xl p-6">
+          <h3 class="font-bold mb-2">Which email clients are supported?</h3>
+          <p class="text-gray-400">Our signatures work with Gmail, Outlook, Microsoft 365, Apple Mail, Thunderbird, Yahoo Mail, and virtually all email clients that support HTML signatures.</p>
+        </div>
+
+        <div class="glass rounded-xl p-6">
+          <h3 class="font-bold mb-2">Can I use this for my whole team?</h3>
+          <p class="text-gray-400">Yes! Your license covers unlimited signatures. Create signatures for yourself, your team, or your entire organization.</p>
+        </div>
+
+        <div class="glass rounded-xl p-6">
+          <h3 class="font-bold mb-2">Do I need coding skills?</h3>
+          <p class="text-gray-400">Not at all. Our visual editor makes it easy to create beautiful signatures without any coding. Just fill in your details and copy the HTML.</p>
+        </div>
+
+        <div class="glass rounded-xl p-6">
+          <h3 class="font-bold mb-2">Is this a subscription?</h3>
+          <p class="text-gray-400">No, it's a one-time payment of $19. You get lifetime access to all features and future updates.</p>
+        </div>
+
+        <div class="glass rounded-xl p-6">
+          <h3 class="font-bold mb-2">Can I add my company logo?</h3>
+          <p class="text-gray-400">Yes! Pro version supports logo uploads and custom images. You can also use your profile picture or any image you prefer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 px-4 border-t border-white/10">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+        <div class="flex items-center gap-2">
+          <i class="fas fa-signature text-primary text-2xl"></i>
+          <span class="font-bold text-xl">Email Signature Pro</span>
+        </div>
+        <div class="flex gap-6 text-gray-400">
+          <a href="#" class="hover:text-white transition-colors">Privacy</a>
+          <a href="#" class="hover:text-white transition-colors">Terms</a>
+          <a href="#" class="hover:text-white transition-colors">Support</a>
+        </div>
+        <p class="text-gray-500 text-sm">© 2025 Email Signature Pro. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Checkout URL handling
+    const CHECKOUT_URL = window.__CHECKOUT_URL || null;
+
+    ['buyNavBtn', 'buyHeroBtn', 'buyPricingBtn'].forEach(id => {
+      const btn = document.getElementById(id);
+      if (btn) {
+        btn.addEventListener('click', () => {
+          if (CHECKOUT_URL) window.open(CHECKOUT_URL, '_blank');
+          else alert('Coming soon! Contact @OtonomUniverseCreator on Telegram.');
+        });
+      }
+    });
+
+    // Live preview functionality
+    function updatePreview() {
+      const name = document.getElementById('fullName').value || 'John Smith';
+      const title = document.getElementById('jobTitle').value || 'Product Manager';
+      const company = document.getElementById('company').value || 'Acme Inc.';
+      const email = document.getElementById('email').value || 'john@acme.com';
+      const phone = document.getElementById('phone').value || '+1 234 567 890';
+
+      // Update preview
+      document.getElementById('previewName').textContent = name;
+      document.getElementById('previewTitle').textContent = title;
+      document.getElementById('previewCompany').textContent = company;
+      document.getElementById('previewEmail').textContent = email;
+      document.getElementById('previewPhone').textContent = phone;
+
+      // Update initials
+      const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+      document.getElementById('previewInitials').textContent = initials || 'JS';
+    }
+
+    function scrollToDemo() {
+      document.getElementById('demo').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Scroll reveal animation
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.glass').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>

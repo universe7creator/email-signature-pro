@@ -1,0 +1,14 @@
+{
+  "name": "email-signature-pro",
+  "version": "1.0.0",
+  "description": "Create professional HTML email signatures with live preview",
+  "main": "api/process.js",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "vercel-build": "echo 'Build complete'"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

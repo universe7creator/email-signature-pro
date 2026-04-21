@@ -1,0 +1,17 @@
+{
+  "name": "Email Signature Pro",
+  "slug": "email-signature-pro",
+  "tagline": "Create professional HTML email signatures with live preview",
+  "description": "Create professional HTML email signatures with live preview",
+  "price": "9",
+  "features": [],
+  "tech_stack": "Vercel + Node.js",
+  "status": "building",
+  "vercel_url": null,
+  "github_url": null,
+  "lemonsqueezy_checkout_url": null,
+  "lemonsqueezy_product_id": null,
+  "webhook_url": null,
+  "created_cycle": null,
+  "deployed_cycle": null
+}
